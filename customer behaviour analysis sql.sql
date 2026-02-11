@@ -1,0 +1,21 @@
+-- select gender,sum(purchase_amount) as revenue from customer group by gender
+-- select customer_id,purchase_amount from customer where discount_applied='Yes' and purchase_amount>=(select avg(purchase_amount) from customer)
+-- select item_purchased,round(avg(review_rating)::numeric,2) from customer where review_rating is not null group by item_purchased order by avg(review_rating) desc limit 5 
+-- select shipping_type,round(avg(purchase_amount),2) from customer where shipping_type in('Standard','Express') group by shipping_type
+-- select subscription_status,count(customer_id),round(avg(purchase_amount),2),sum(purchase_amount) from customer group by subscription_status order by sum(purchase_amount),avg(purchase_amount) desc;
+-- SELECT subscription_status,count(customer_id), ROUND(AVG(purchase_amount), 2),SUM(purchase_amount) FROM customer GROUP BY subscription_status order by sum(purchase_amount);
+-- select item_purchased,round(100.0*sum(case when discount_applied='Yes' then 1 else 0 end)/count(*),2) as discount_rate from customer group by item_purchased order by discount_rate desc limit 5;
+-- with customer_type as(
+-- select customer_id,previous_purchases,
+-- case 
+-- when previous_purchases=1 then 'New'
+-- when previous_purchases between 2 and 10 then 'Returning'
+-- else 'Loyal'
+-- end customer_segment
+-- from customer
+-- )
+-- select customer_segment,count(*) as "Number of Customers" from customer_type group by customer_segment;
+--select category,item_purchased,cnt from(select category,item_purchased,count(*) as cnt,dense_rank() over(partition by category order by item_purchased desc) rnk from customer group by category,item_purchased)t where rnk<=3;
+--select count(distinct customer_id),subscription_status from customer where previous_purchases>5 group by subscription_status;
+--select count(*) as customers,subscription_status,round(100*count(*)/sum(count(*)) over(),2) as precentage from customer where previous_purchases>5 group by subscription_status;
+--select age_group,sum(purchase_amount) from customer group by age_group order by sum(purchase_amount) desc;
